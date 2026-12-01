@@ -32,6 +32,14 @@ Edit the Markdown in `bitedj-user-wiki/`, or edit it on GitHub through the wiki'
 tools/check-links.py
 ```
 
+To see the pages the way GitHub will show them, run a local preview and open <http://localhost:8000/wiki/Home>:
+
+```sh
+tools/preview-wiki.py          # --open to launch a browser, --port to change the port
+```
+
+It lays the wiki out like GitHub does, with the page list, `_Sidebar.md`, `_Footer.md`, heading anchors and `[[Page]]` links, and renders the Markdown with `cmark-gfm`, the same renderer GitHub uses (install the `cmark-gfm` package). Pages are re-read on every request, so save a file and reload the browser. A link to a page that doesn't exist shows in red.
+
 ## Screenshots
 
 Every screenshot in the guide is a real BiteDJ screen, captured automatically, so they can all be regenerated when the UI changes.
