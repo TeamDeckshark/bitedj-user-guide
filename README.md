@@ -48,7 +48,7 @@ Every screenshot in the guide is a real BiteDJ screen, captured automatically, s
 | --- | --- |
 | `tools/screenshots/make_demo_drive.py` | Builds a demo USB stick: 12 synthesized tracks by fictional artists, a Serato library with crates, a rekordbox analysis file, play history and sampler one-shots. Needs `ffmpeg`. |
 | `tools/screenshots/capture.py` | Boots BiteDJ headless at the unit's 800×480 with BiteDJ's own screenshot runner (`bitedj-visual-test`), drives it through each scenario, and saves the raw grabs to `tools/screenshots/raw/`. |
-| `tools/screenshots/fake_midi_port.c` | A dummy ALSA MIDI port named "DDJ-FLX4", so the Device settings page has a controller to show. Built automatically; needs the ALSA headers. |
+| `tools/screenshots/fake_midi_port.c` | A dummy ALSA MIDI port named "DDJ-FLX4", so the Device settings page has a controller to show. With `--fader`, it also keeps sending a deck 1 channel-fader position, which brings up the soft takeover strip. Built automatically; needs the ALSA headers. |
 | `tools/screenshots/annotations.json` | The numbered callouts for every image: boxes in raw-screenshot pixels, plus optional crop and zoom. |
 | `tools/screenshots/annotate.py` | Draws the callouts and writes the finished images into the wiki's `images/`. Needs `rsvg-convert` (librsvg). |
 

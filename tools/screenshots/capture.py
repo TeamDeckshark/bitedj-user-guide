@@ -198,6 +198,24 @@ def scenarios():
             {"click": "ControllerRow", "text": ""}, wait(800), snap("settings_device_staged"),
         ],
     }
+    # The controller's channel fader for deck 1 sits at 3/4 while BiteDJ's
+    # deck 1 volume is at zero, so soft takeover ignores it and shows the
+    # "MOVE CONTROL TO SYNC" strip.
+    yield "takeover", {
+        "description": "The soft-takeover strip over the top bar.",
+        "drives": demo,
+        "rekordbox": rb_deck1,
+        "fake_midi": ["DDJ-FLX4", "--fader", "96"],
+        "config": {"[Controller],DDJ-FLX4_MIDI_1": "1",
+                   "[ControllerPreset],DDJ-FLX4_MIDI_1": "Pioneer-DDJ-FLX4.midi.xml"},
+        "steps": [
+            *two_deck_setup(),
+            {"set": "[Channel1],volume", "value": 0},
+            {"set": "[Tab],overview", "value": 1},
+            {"waitFor": "[SoftTakeover],active", "value": 1, "timeout": 30000},
+            wait(1000), snap("play_takeover"),
+        ],
+    }
     backup = {"BACKUP": {"Music/velvet-static.flac":
                          os.path.join(DEMO, DRIVE, "Music/velvet-static.flac")}}
     yield "system", {
@@ -319,7 +337,8 @@ def run(name, scenario, runner, log):
         json.dump(scenario, handle, indent=2)
     helper = None
     if fake_midi:
-        helper = subprocess.Popen([os.path.join(BUILD, "fake_midi_port"), fake_midi])
+        args = [fake_midi] if isinstance(fake_midi, str) else list(fake_midi)
+        helper = subprocess.Popen([os.path.join(BUILD, "fake_midi_port"), *args])
         time.sleep(0.5)
     try:
         result = subprocess.run(

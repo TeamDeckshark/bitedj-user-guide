@@ -96,6 +96,41 @@
    }
   ]
  },
+ "soft-takeover": {
+  "src": "play_takeover",
+  "crop": [
+   0,
+   0,
+   800,
+   200
+  ],
+  "marks": [
+   {
+    "n": 1,
+    "box": [
+     218,
+     10,
+     244,
+     40
+    ],
+    "at": "l",
+    "badge": [
+     198,
+     30
+    ]
+   },
+   {
+    "n": 2,
+    "box": [
+     508,
+     2,
+     56,
+     54
+    ],
+    "at": "r"
+   }
+  ]
+ },
  "recording-dot": {
   "src": "play_recording",
   "crop": [
