@@ -51,7 +51,6 @@ Every screenshot in the guide is a real BiteDJ screen, captured automatically, s
 | `tools/screenshots/fake_midi_port.c` | A dummy ALSA MIDI port named "DDJ-FLX4", so the Device settings page has a controller to show. Built automatically; needs the ALSA headers. |
 | `tools/screenshots/annotations.json` | The numbered callouts for every image: boxes in raw-screenshot pixels, plus optional crop and zoom. |
 | `tools/screenshots/annotate.py` | Draws the callouts and writes the finished images into the wiki's `images/`. Needs `rsvg-convert` (librsvg). |
-| `tools/screenshots/raw/hardware_mako*.png` | Product renders of the Deckshark Mako, used on the hardware page. |
 
 To regenerate everything:
 

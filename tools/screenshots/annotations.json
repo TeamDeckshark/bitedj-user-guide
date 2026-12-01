@@ -1,56 +1,5 @@
 {
  "_comment": "Callouts for annotate.py. Boxes are [x, y, w, h] in raw screenshot pixels. Each number here matches a numbered list on the wiki page that shows the image.",
- "hardware-overview": {
-  "src": "hardware_mako",
-  "crop": [
-   170,
-   30,
-   880,
-   650
-  ],
-  "marks": [
-   {
-    "n": 1,
-    "box": [
-     300,
-     60,
-     660,
-     380
-    ],
-    "at": "t"
-   },
-   {
-    "n": 2,
-    "box": [
-     218,
-     150,
-     150,
-     145
-    ],
-    "at": "tl"
-   },
-   {
-    "n": 3,
-    "box": [
-     820,
-     305,
-     195,
-     185
-    ],
-    "at": "tr"
-   },
-   {
-    "n": 4,
-    "box": [
-     245,
-     440,
-     560,
-     225
-    ],
-    "at": "bl"
-   }
-  ]
- },
  "screen-layout": {
   "src": "play",
   "marks": [
