@@ -1234,6 +1234,48 @@
    }
   ]
  },
+ "harmonic-match-setting": {
+  "src": "settings_library",
+  "crop": [
+   0,
+   0,
+   800,
+   346
+  ],
+  "dim": true,
+  "marks": [
+   {
+    "n": 1,
+    "box": [
+     608,
+     8,
+     134,
+     40
+    ],
+    "at": "l"
+   },
+   {
+    "n": 2,
+    "box": [
+     164,
+     60,
+     152,
+     40
+    ],
+    "at": "l"
+   },
+   {
+    "n": 3,
+    "box": [
+     538,
+     294,
+     260,
+     42
+    ],
+    "at": "l"
+   }
+  ]
+ },
  "browse-history": {
   "src": "browse_history_sidebar",
   "crop": [
