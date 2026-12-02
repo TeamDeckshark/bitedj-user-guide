@@ -19,7 +19,7 @@ Both checkouts are expected to sit next to each other, with BiteDJ's source alon
 deckshark/
 ├── bitedj-user-wiki/              the wiki pages and images
 ├── bitedj-user-wiki-placeholder/  this repository
-└── deckshark-mixxx/               BiteDJ source, for taking screenshots
+└── bitedj/                        BiteDJ source, for taking screenshots
 ```
 
 Each script takes options to point elsewhere (run it with `--help`).
@@ -56,7 +56,7 @@ To regenerate everything:
 
 ```sh
 # 1. Build BiteDJ's screenshot runner
-make -C ../deckshark-mixxx/build bitedj-visual-test
+make -C ../bitedj/build bitedj-visual-test
 
 # 2. Capture raw screenshots (about 10 minutes; all scenarios, or --only NAME ...)
 tools/screenshots/capture.py

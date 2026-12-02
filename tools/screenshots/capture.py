@@ -2,16 +2,16 @@
 """Takes the raw screenshots for the user guide.
 
 Drives BiteDJ's own headless screenshot runner (`bitedj-visual-test`, built
-from the deckshark-mixxx tree) through the scenarios below. Each scenario boots
+from the bitedj tree) through the scenarios below. Each scenario boots
 the whole app offscreen at the unit's 800x480, mounts the demo USB stick from
 make_demo_drive.py, and grabs the window at every `snapshot` step. The grabs
 land in raw/<name>.png; annotate.py turns them into the images the wiki shows.
 
 Usage:
-    capture.py [--mixxx DIR] [--only NAME ...]
+    capture.py [--bitedj DIR] [--only NAME ...]
 
-    --mixxx   the deckshark-mixxx checkout, with bitedj-visual-test built in
-              DIR/build (default: ../../../deckshark-mixxx next to this repo,
+    --bitedj  the bitedj checkout, with bitedj-visual-test built in
+              DIR/build (default: ../../../bitedj next to this repo,
               or $BITEDJ_SRC)
     --only    run just these scenarios (by name)
 
@@ -367,11 +367,11 @@ def main():
     global SRC
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     default_src = os.environ.get(
-        "BITEDJ_SRC", os.path.normpath(os.path.join(HERE, "../../../deckshark-mixxx")))
-    parser.add_argument("--mixxx", default=default_src)
+        "BITEDJ_SRC", os.path.normpath(os.path.join(HERE, "../../../bitedj")))
+    parser.add_argument("--bitedj", metavar="DIR", default=default_src)
     parser.add_argument("--only", nargs="*")
     args = parser.parse_args()
-    SRC = os.path.abspath(args.mixxx)
+    SRC = os.path.abspath(args.bitedj)
     runner = os.path.join(SRC, "build", "bitedj-visual-test")
     if not os.access(runner, os.X_OK):
         sys.exit(f"{runner} not found: build it with `make -C {SRC}/build bitedj-visual-test`")
