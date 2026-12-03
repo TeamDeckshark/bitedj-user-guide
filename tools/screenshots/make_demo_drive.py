@@ -3,8 +3,8 @@
 
 Everything here is made up: the artists, titles and albums are fictional, and
 the audio is synthesized with ffmpeg (a four-on-the-floor kick, off-beat hats,
-a bass line and a pad in the track's key), so the screenshots show realistic
-BPMs, keys and waveforms without shipping anyone's music.
+claps, a bass line, a lead and a pad in the track's key), so the screenshots
+show realistic BPMs, keys and RGB waveforms without shipping anyone's music.
 
 Writes into OUT_DIR (default: ./build/demo):
 
@@ -69,8 +69,9 @@ NOTE_HZ = {
 
 
 def track_expression(key, bpm, length):
-    """A drum, bass and pad loop in `key` at `bpm`, with an intro, a breakdown
-    and a drop, so the beat analysis has something to anchor its bars on."""
+    """A drum, bass, lead and pad loop in `key` at `bpm`, with an intro, a
+    breakdown and a drop, so the beat analysis has something to anchor its
+    bars on."""
     minor = key.endswith("m")
     root = NOTE_HZ[key[:-1] if minor else key]
     beat = 60.0 / bpm
@@ -89,18 +90,32 @@ def track_expression(key, bpm, length):
         f"if(eq(mod({nbar},4),0),{prog[0]},if(eq(mod({nbar},4),1),{prog[1]},"
         f"if(eq(mod({nbar},4),2),{prog[2]},{prog[3]})))"
     )
+    # Claps on beats 2 and 4, and a lead stepping through the chord on every
+    # eighth note.
+    tc = f"mod(t+{beat:.6f},{2 * beat:.6f})"
+    t8 = f"mod(t,{beat / 2:.6f})"
+    step = f"mod(floor(t/{beat / 2:.6f}),4)"
+    lead_ratio = f"if(eq({step},0),1,if(eq({step},1),{third},if(eq({step},2),1.4983,2)))"
+
     kick = f"sin(2*PI*(48*{tb}+4.2*(1-exp(-25*{tb}))))*exp(-6*{tb})"
-    hat = f"(random(0)*2-1)*exp(-45*{th})*0.18"
+    hat = f"(random(0)*2-1)*exp(-40*{th})*0.18"
+    clap = f"(random(0)*2-1)*exp(-20*{tc})*0.30"
     bass = f"sin(2*PI*{root}*{ratio}*t)*exp(-5*{th})*0.45"
+    lead_hz = f"{root * 16}*{ratio}*{lead_ratio}"
+    lead = f"(sin(2*PI*{lead_hz}*t)+0.5*sin(4*PI*{lead_hz}*t))*exp(-10*{t8})*0.35"
     pad = (
         f"(sin(2*PI*{root * 4}*t)+sin(2*PI*{root * 4 * third}*t)"
         f"+sin(2*PI*{root * 4 * 1.4983}*t))*0.05"
     )
     fade = f"min(1,({length}-t)/4)"
+    # The mids and highs are what make the RGB waveform more than red: claps
+    # and lead in the mids, hats in the highs, kick and bass in the lows.
     return (
         f"({kick}*(1-{in_break})*0.9"
-        f"+{hat}*gte({nbar},4)*(1-{in_break})"
+        f"+{hat}*(1-{in_break})"
+        f"+{clap}*gte({nbar},8)*(1-{in_break})"
         f"+{bass}*gte({nbar},8)"
+        f"+{lead}*gte({nbar},4)"
         f"+{pad}*(0.6+0.8*{in_break}))*{fade}"
     )
 
@@ -108,7 +123,7 @@ def track_expression(key, bpm, length):
 def render(expression, length, path, tags):
     command = [
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-f", "lavfi", "-i", f"aevalsrc='{expression}':s=22050:d={length}",
+        "-f", "lavfi", "-i", f"aevalsrc='{expression}':s=44100:d={length}",
         "-ac", "1", "-sample_fmt", "s16",
     ]
     for name, value in tags.items():
