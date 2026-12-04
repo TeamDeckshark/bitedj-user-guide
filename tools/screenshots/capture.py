@@ -331,6 +331,9 @@ def scenarios():
 def run(name, scenario, runner, log):
     fake_midi = scenario.pop("fake_midi", None)
     scenario.setdefault("size", [800, 480])
+    # The unit's mixxx.cfg hides the iTunes library; the runner starts
+    # from Mixxx's defaults, which show it.
+    scenario.setdefault("config", {}).setdefault("[Library],ShowITunesLibrary", "0")
     path = os.path.join(BUILD, "scenarios", f"{name}.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as handle:
